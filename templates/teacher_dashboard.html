@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+{% block title %}Teacher Dashboard - Online Examination System{% endblock %}
+
+{% block styles %}
+/* Page-specific styles */
+body {
+    min-height: 100vh;
+    background:
+        linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.6)),
+        url('https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=1600&q=80')
+        no-repeat center center/cover;
+    color: #fff;
+}
+.dashboard {
+    margin-top: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    animation: fadeIn 1s ease-in-out;
+}
+.dashboard h1 { font-size: 36px; margin-bottom: 10px; }
+.dashboard p { font-size: 16px; color: #ddd; margin-bottom: 30px; }
+.card-container { display: flex; flex-wrap: wrap; justify-content: center; gap: 25px; margin-top: 10px; }
+.card { background: rgba(255, 255, 255, 0.2); backdrop-filter: blur(12px); border-radius: 15px; width: 260px; height: 180px; display: flex; flex-direction: column; justify-content: center; align-items: center; color: white; text-decoration: none; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4); transition: 0.3s; }
+.card:hover { transform: translateY(-8px); background: rgba(255, 255, 255, 0.3); }
+.card h3 { font-size: 20px; margin-bottom: 8px; }
+.card p { font-size: 14px; }
+.button-container { margin-top: 50px; display: flex; flex-wrap: wrap; gap: 15px; justify-content: center; }
+.btn { background-color: #007bff; color: white; border: none; padding: 12px 25px; border-radius: 8px; font-size: 15px; cursor: pointer; transition: all 0.3s ease; }
+.btn:hover { background-color: #0056b3; transform: translateY(-3px); }
+.btn-success { background-color: #28a745; }
+.btn-success:hover { background-color: #1e7e34; }
+.btn-warning { background-color: #ffc107; color: #000; }
+.btn-warning:hover { background-color: #e0a800; }
+.btn-danger { background-color: #dc3545; }
+.btn-danger:hover { background-color: #a71d2a; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(-15px); } to { opacity: 1; transform: translateY(0); } }
+{% endblock %}
+
+{% block content %}
+<div class="dashboard">
+    <h1>Welcome, Teacher 👩‍🏫</h1>
+    <p>Manage exams, questions, and student results efficiently.</p>
+
+    <div class="card-container">
+        <a href="#" class="card">
+            <h3>Create Exam</h3>
+            <p>Design new tests and add MCQs.</p>
+        </a>
+        <a href="#" class="card">
+            <h3>Manage Questions</h3>
+            <p>Edit, update, or delete questions.</p>
+        </a>
+        <a href="#" class="card">
+            <h3>View Results</h3>
+            <p>Analyze student scores and reports.</p>
+        </a>
+        <a href="#" class="card">
+            <h3>Announcements</h3>
+            <p>Share important updates with students.</p>
+        </a>
+        <a href="#" class="card">
+            <h3>Student Analytics</h3>
+            <p>View exam stats and student progress.</p>
+        </a>
+        <a href="#" class="card">
+            <h3>Upload Resources</h3>
+            <p>Provide materials for student preparation.</p>
+        </a>
+    </div>
+
+    <div class="button-container">
+        <button class="btn btn-success" onclick="location.href='/create_exam'">+ Create New Exam</button>
+        <button class="btn btn-warning" onclick="location.href='/teacher_dashboard'">Manage Questions</button>
+        <button class="btn btn-danger" onclick="location.href='/logout'">Logout</button>
+    </div>
+</div>
+{% endblock %}

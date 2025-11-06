@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}Result - Online Examination System{% endblock %}
+
+{% block styles %}
+/* Page-specific styles */
+body {
+    min-height: 100vh;
+    background:
+        linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.7)),
+        url('https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=1600&q=80')
+        no-repeat center center/cover;
+    color: #fff;
+}
+.result-container {
+    max-width: 500px;
+    margin: 60px auto;
+    text-align: center;
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(12px);
+    padding: 40px 30px;
+    border-radius: 15px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+    animation: fadeIn 1s ease-in-out;
+}
+.result-container h2 { font-size: 28px; margin-bottom: 20px; }
+.result-container p { font-size: 20px; margin-bottom: 25px; }
+.result-container strong { color: #ffe082; font-size: 22px; }
+.btn { display: inline-block; padding: 12px 30px; background: #007bff; color: white; border: none; border-radius: 8px; text-decoration: none; font-size: 18px; transition: 0.3s; }
+.btn:hover { background: #0056b3; transform: translateY(-2px); }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(-15px); } to { opacity: 1; transform: translateY(0); } }
+{% endblock %}
+
+{% block content %}
+<div class="result-container">
+    <h2>🎯 Your Result</h2>
+    <p>You scored <strong>{{ score }}</strong> out of <strong>{{ total }}</strong></p>
+
+    {% if score/total >= 0.8 %}
+        <p style="color:#8eff8e;">Excellent! 🏆</p>
+    {% elif score/total >= 0.5 %}
+        <p style="color:#fff176;">Good job! Keep improving 📚</p>
+    {% else %}
+        <p style="color:#ff8080;">Don't worry, try again 💪</p>
+    {% endif %}
+
+    <a href="/student_dashboard" class="btn">Back to Dashboard</a>
+</div>
+{% endblock %}

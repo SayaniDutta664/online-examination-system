@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+{% block title %}Student Dashboard - Online Examination System{% endblock %}
+
+{% block styles %}
+/* Page-specific styles */
+
+body {
+    min-height: 100vh;
+    background:
+        linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.6)),
+        url('https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1600&q=80')
+        no-repeat center center/cover;
+    color: #fff;
+}
+.dashboard {
+    margin-top: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    animation: fadeIn 1s ease-in-out;
+}
+.dashboard h1 { font-size: 36px; margin-bottom: 10px; }
+.dashboard p { font-size: 16px; color: #ddd; margin-bottom: 30px; }
+.card-container { display: flex; flex-wrap: wrap; justify-content: center; gap: 25px; margin-top: 10px; }
+.card { background: rgba(255, 255, 255, 0.2); backdrop-filter: blur(12px); border-radius: 15px; width: 260px; height: 180px; display: flex; flex-direction: column; justify-content: center; align-items: center; color: white; text-decoration: none; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4); transition: 0.3s; }
+.card:hover { transform: translateY(-8px); background: rgba(255, 255, 255, 0.3); }
+.card h3 { font-size: 20px; margin-bottom: 8px; }
+.card p { font-size: 14px; }
+.button-container { margin-top: 50px; display: flex; flex-wrap: wrap; gap: 15px; justify-content: center; }
+.btn { background-color: #007bff; color: white; border: none; padding: 12px 25px; border-radius: 8px; font-size: 15px; cursor: pointer; transition: all 0.3s ease; }
+.btn:hover { background-color: #0056b3; transform: translateY(-3px); }
+.btn-secondary { background-color: #28a745; }
+.btn-secondary:hover { background-color: #1e7e34; }
+.btn-danger { background-color: #dc3545; }
+.btn-danger:hover { background-color: #a71d2a; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(-15px); } to { opacity: 1; transform: translateY(0); } }
+{% endblock %}
+
+{% block content %}
+<div class="dashboard">
+    <h1>Welcome, Student 👨‍🎓</h1>
+    <p>Manage your exams, results, and learning activities all in one place.</p>
+
+    <div class="card-container">
+        <a href="#" class="card">
+            <h3>Available Exams</h3>
+            <p>See all active and upcoming exams.</p>
+        </a>
+        <a href="/exam" class="card">
+            <h3>Attempt Exam</h3>
+            <p>Start your online test here.</p>
+        </a>
+        <a href="#" class="card">
+            <h3>Results</h3>
+            <p>View your exam performance and scores.</p>
+        </a>
+        <a href="#" class="card">
+            <h3>Exam Guidelines</h3>
+            <p>Understand the exam process before starting.</p>
+        </a>
+        <a href="#" class="card">
+            <h3>My Certificates</h3>
+            <p>Download your achievements and certificates.</p>
+        </a>
+        <a href="#" class="card">
+            <h3>Support</h3>
+            <p>Need help? Contact the admin or teacher.</p>
+        </a>
+    </div>
+
+    <div class="button-container">
+        <button class="btn">View Schedule</button>
+        <button class="btn btn-secondary" onclick="location.href='/exam'">Start Exam</button>
+        <button class="btn btn-danger" onclick="location.href='/logout'">Log Out</button>
+    </div>
+</div>
+{% endblock %}

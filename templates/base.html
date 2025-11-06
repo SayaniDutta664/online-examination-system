@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}ExamPro{% endblock %}</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Poppins", sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            background: #f7f9fc;
+            color: #333;
+        }
+
+        /* ---------- NAVBAR (Global) ---------- */
+        nav {
+            position: sticky;
+            top: 0;
+            width: 100%;
+            background-color: #007bff;
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 60px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            z-index: 100;
+        }
+
+        nav h2 {
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 25px;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: #ffe082;
+        }
+
+        /* ---------- MAIN CONTAINER ---------- */
+        .page-container {
+            flex: 1;
+            padding: 24px;
+        }
+
+        /* ---------- FOOTER (Optional) ---------- */
+        footer {
+            background: #007bff;
+            color: white;
+            text-align: center;
+            padding: 10px 0;
+            font-size: 0.9rem;
+               gap: 2vh;       
+        }
+
+        {% block styles %}{% endblock %}
+    </style>
+</head>
+<body>
+    <!-- ---------- GLOBAL NAVBAR ---------- -->
+    <nav>
+        <h2><a href="/" style="color: #fff; text-decoration: none;">ExamPro</a></h2>
+        <ul>
+            <li><a href="/">Home</a></li>
+
+            {% if session.get('logged_in') %}
+                {% if session.get('role') == 'student' %}
+                    <li><a href="/student_dashboard">Dashboard</a></li>
+                {% elif session.get('role') == 'teacher' %}
+                    <li><a href="/teacher_dashboard">Dashboard</a></li>
+                    <li><a href="/create_exam">Create Exam</a></li>
+                    <li><a href="/view_results">View Results</a></li>
+                {% endif %}
+                <li><a href="/logout">Logout</a></li>
+            {% else %}
+                <li><a href="/login">Login</a></li>
+                <li><a href="/register">Register</a></li>
+            {% endif %}
+
+            <!-- ✅ Working About & Contact links -->
+            <li><a href="/about">About</a></li>
+            <li><a href="/contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- ---------- PAGE CONTENT ---------- -->
+    <main class="page-container">
+        {% block content %}{% endblock %}
+    </main>
+
+    
+<!-- ---------- 2-ROW PROFESSIONAL FOOTER ---------- -->
+<footer>
+    <div class="footer-top" style="display: flex; justify-content: space-evenly; align-items: center; padding: 20px;">
+        <div class="footer-left">
+            <h4>OFFICE ADDRESS</h4>
+            <p>
+                ExamPro Technologies Pvt. Ltd.<br>
+                Infinity Benchmark Building,<br>
+                Sector V, Salt Lake City,<br>
+                Kolkata, West Bengal, India – 700091
+            </p>
+        </div>
+
+
+
+
+
+        <div class="footer-right">
+            <h4>CONTACT NUMBER</h4>
+            <p>
+                +91 98765 43210<br>
+                +91 91234 56789
+            </p>
+        </div>
+    </div>
+
+    
+
+    <div class="footer-bottom">
+        © 2025 ExamPro. All rights reserved.
+    </div>
+</footer>
+
+<!-- FontAwesome for social icons -->
+<script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+
+
+
+      {% block scripts %}{% endblock %}
+</body>
+</html>

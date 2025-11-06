@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}View Results - ExamPro{% endblock %}
+
+{% block styles %}
+body { background: #f7f9fc; }
+.results-card { max-width: 900px; margin: 10px auto; background: #fff; border-radius: 12px; box-shadow: 0 10px 24px rgba(2,6,23,.06); overflow: hidden; }
+.results-card h2 { padding: 16px 20px; border-bottom: 1px solid #e5e7eb; }
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: 12px 14px; border-bottom: 1px solid #f1f5f9; text-align: left; }
+th { background: #f8fafc; font-weight: 700; }
+tr:hover td { background: #f9fafb; }
+{% endblock %}
+
+{% block content %}
+<div class="results-card">
+  <h2>Results</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Attempt ID</th>
+        <th>Student</th>
+        <th>Exam</th>
+        <th>Score</th>
+        <th>Total</th>
+        <th>Date</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for r in results %}
+      <tr>
+        <td>{{ r.attempt_id }}</td>
+        <td>{{ r.student_name }}</td>
+        <td>{{ r.exam_title }}</td>
+        <td>{{ r.score }}</td>
+        <td>{{ r.total_questions }}</td>
+        <td>{{ r.attempted_at }}</td>
+      </tr>
+      {% else %}
+      <tr>
+        <td colspan="6">No results yet.</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}
+
+

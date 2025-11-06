@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+{% block title %}About Us - ExamPro{% endblock %}
+
+{% block styles %}
+body {
+    margin: 0;
+    padding: 0;
+    font-family: "Poppins", sans-serif;
+    background: url("https://media.istockphoto.com/id/1217642566/vector/library-vector-background-pile-books-open-textbook-cup-of-coffee-and-plant-locate-on-wooden.jpg?s=612x612&w=0&k=20&c=kkETV6-jDSPqzBHlVoiunz8o8Fn378ozoNTBo0XHNSQ=")
+        no-repeat center center fixed;
+    background-size: cover;
+    color: #fff;
+    min-height: 100vh;
+}
+
+.overlay {
+    background: rgba(0, 0, 0, 0.5); /* slight dark layer for readability */
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    text-align: center;
+    padding: 50px 20px;
+}
+
+.about-section {
+    max-width: 900px;
+    animation: fadeIn 1.2s ease-in-out;
+}
+
+.about-section h1 {
+    font-size: 3rem;
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 20px;
+    text-shadow: 0 3px 8px rgba(0, 0, 0, 0.4);
+    letter-spacing: 1px;
+}
+
+.about-section p {
+    font-size: 1.2rem;
+    color: #f1f1f1;
+    line-height: 1.8;
+    margin-bottom: 20px;
+    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.6);
+}
+
+.about-section .highlight {
+    color: #ffe082;
+    font-weight: 600;
+}
+
+.about-section .mission {
+    margin-top: 30px;
+    font-size: 1.15rem;
+    color: #f8f9fa;
+    font-style: italic;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+{% endblock %}
+
+{% block content %}
+<div class="overlay">
+    <div class="about-section">
+        <h1>About <span class="highlight">ExamPro</span></h1>
+        <p>
+            <strong>ExamPro</strong> is a cutting-edge <span class="highlight">Online Examination Platform</span> 
+            designed to help schools, colleges, and training institutes conduct exams seamlessly.
+        </p>
+        <p>
+            Our platform ensures <span class="highlight">speed, security, and simplicity</span> for every assessment, 
+            empowering both students and teachers to achieve more with less effort.
+        </p>
+        <p class="mission">
+            🎯 Our mission is to transform education through technology — 
+            making every test smart, fair, and stress-free.
+        </p>
+    </div>
+</div>
+{% endblock %}
+
+

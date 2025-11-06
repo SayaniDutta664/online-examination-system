@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% block title %}Login - Online Examination System{% endblock %}
+
+{% block styles %}
+/* Page-specific styles */
+body {
+    background:
+        linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.5)),
+        url('https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=1600&q=80')
+        no-repeat center center/cover;
+    
+}
+.form-container {
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 15px;
+    padding: 40px 35px;
+    width: 360px;
+    text-align: center;
+    color: #fff;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+    animation: fadeIn 1s ease-in-out;
+    margin-top: 100px;
+}
+.form-container h2 {
+    margin-bottom: 20px;
+    font-size: 26px;
+    font-weight: 600;
+}
+input {
+    width: 85%;
+    padding: 12px;
+    margin: 10px 0;
+    border: none;
+    border-radius: 8px;
+    outline: none;
+    background: rgba(255, 255, 255, 0.85);
+    color: #333;
+    font-size: 14px;
+    transition: 0.3s;
+}
+input:focus { background: #fff; box-shadow: 0 0 8px rgba(255, 255, 255, 0.6); }
+.btn {
+    background: #007bff;
+    border: none;
+    color: white;
+    padding: 12px 25px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 15px;
+    margin-top: 10px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+.btn:hover { background: #0056b3; transform: translateY(-3px); box-shadow: 0 4px 15px rgba(0, 91, 187, 0.4); }
+p { margin-top: 15px; font-size: 14px; }
+a { color: #fff; font-weight: 600; text-decoration: underline; transition: 0.3s; }
+a:hover { color: #dbeafe; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(-20px); } to { opacity: 1; transform: translateY(0); } }
+{% endblock %}
+
+{% block content %}
+<div class="form-container" style="margin: auto;">
+    <h2>Login</h2>
+    <form method="POST" action="/login">
+        <input type="email" name="email" placeholder="Email" required><br>
+        <input type="password" name="password" placeholder="Password" required><br>
+        <button type="submit" class="btn">Login</button>
+    </form>
+    {% if not session.get('logged_in') %}
+        <p>Don’t have an account? <a href="/register">Register</a></p>
+    {% endif %}
+</div>
+{% endblock %}

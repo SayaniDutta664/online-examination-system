@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block title %}Register - ExamPro{% endblock %}
+
+{% block styles %}
+/* Page-specific styles */
+body {
+    min-height: 100vh;
+    background:
+        linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.7)),
+        url('https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=1600&q=80')
+        no-repeat center center/cover;
+    color: #fff;
+}
+.register-container {
+    margin-top: 120px;
+    width: 400px;
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(15px);
+    border-radius: 15px;
+    padding: 40px;
+    margin-left: auto;
+    margin-right: auto;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+    animation: fadeIn 1s ease-in-out;
+}
+.register-container h2 { text-align: center; margin-bottom: 25px; color: #fff; letter-spacing: 1px; }
+.register-container label { display: block; margin-bottom: 5px; font-size: 14px; font-weight: 500; color: #fff; }
+.register-container input, .register-container select {
+    width: 100%; padding: 10px; margin-bottom: 15px; border-radius: 6px; border: none; outline: none; font-size: 15px;
+}
+.register-container input:focus, .register-container select:focus { border: 2px solid #007bff; }
+.register-container button { width: 100%; background-color: #007bff; border: none; padding: 12px; color: white; font-size: 16px; border-radius: 6px; cursor: pointer; transition: 0.3s; }
+.register-container button:hover { background-color: #0056b3; }
+.register-container p { text-align: center; margin-top: 10px; color: #ddd; font-size: 14px; }
+.register-container p a { color: #ffe082; text-decoration: none; }
+.register-container p a:hover { text-decoration: underline; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(-15px); } to { opacity: 1; transform: translateY(0); } }
+{% endblock %}
+
+{% block content %}
+<div class="register-container">
+    <h2>Create Account</h2>
+    <form method="POST" action="/register">
+        <label for="name">Full Name</label>
+        <input type="text" id="name" name="name" placeholder="Enter your name" required>
+
+        <label for="email">Email Address</label>
+        <input type="email" id="email" name="email" placeholder="Enter your email" required>
+
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" placeholder="Enter password" required>
+
+        <label for="role">Select Role</label>
+        <select id="role" name="role" required>
+            <option value="">-- Choose Role --</option>
+            <option value="student">Student</option>
+            <option value="teacher">Teacher</option>
+        </select>
+
+        <button type="submit">Register</button>
+    </form>
+
+    {% if not session.get('logged_in') %}
+        <p>Already have an account? <a href="/login">Login here</a></p>
+    {% endif %}
+</div>
+{% endblock %}

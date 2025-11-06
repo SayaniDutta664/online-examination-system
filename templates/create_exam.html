@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}Create Exam - ExamPro{% endblock %}
+
+{% block styles %}
+body {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #f0f4ff, #e2f6ff);
+}
+.form-card {
+    max-width: 600px;
+    margin: 20px auto;
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: 0 10px 24px rgba(2, 6, 23, 0.08);
+}
+.form-card h2 { margin-bottom: 14px; }
+.form-card label { display: block; margin: 10px 0 6px; font-weight: 600; }
+.form-card input, .form-card textarea { width: 100%; padding: 10px; border: 1px solid #e5e7eb; border-radius: 8px; }
+.form-card button { margin-top: 14px; background: #007bff; color: #fff; border: 0; padding: 10px 16px; border-radius: 8px; cursor: pointer; }
+.form-card button:hover { background: #0056b3; }
+{% endblock %}
+
+{% block content %}
+<div class="form-card">
+  <h2>Create Exam</h2>
+  <form method="POST" action="/create_exam">
+    <label for="title">Title</label>
+    <input id="title" name="title" required>
+
+    <label for="description">Description</label>
+    <textarea id="description" name="description" rows="4" required></textarea>
+
+    <label for="duration">Duration (minutes)</label>
+    <input id="duration" name="duration" type="number" min="1" required>
+
+    <button type="submit">Create</button>
+  </form>
+</div>
+{% endblock %}
+
+
